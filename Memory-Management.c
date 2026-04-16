@@ -1,11 +1,47 @@
 #include <stdio.h>
 #include <stdlib.h>
 
-#define PAGE_SIZE 256
-#define PAGE_TABLE_SIZE 256
-#define TLB_SIZE 16
-#define FRAME_SIZE 256
-#define NUM_FRAMES 256
+/*
+
+- Logical address space: 16 bits → 0 to 65535
+- Address format:
+    [ 8-bit PAGE NUMBER | 8-bit OFFSET ]
+
+- Page size = 256 bytes (2^8)
+- Offset range = 0–255
+
+- Page table entries = 256 (one per page)
+- TLB entries = 16 (cache for page → frame mapping)
+
+- Physical memory:
+    - 256 frames
+    - Each frame = 256 bytes
+    - Total = 65,536 bytes
+
+- IMPORTANT:
+    Physical memory = Virtual memory size
+    → NO page replacement needed
+
+- Backing store:
+    - Contains all pages
+    - Each page = 256 bytes
+    - Read from disk only on page fault
+
+- Translation order:
+    1. Check TLB
+    2. If miss → check page table
+    3. If not in memory → PAGE FAULT → load from backing store
+    4. Compute physical address = frame * 256 + offset
+
+- TLB replacement policy:
+    FIFO (First-In-First-Out)
+*/
+
+#define PAGE_SIZE 256          // Size of each page (bytes)
+#define PAGE_TABLE_SIZE 256    // Number of pages
+#define TLB_SIZE 16            // Number of entries in TLB
+#define FRAME_SIZE 256         // Size of each frame (same as page)
+#define NUM_FRAMES 256         // Total number of frames in memory
 
 // TLB ENTRY STRUCTURE
 typedef struct {
