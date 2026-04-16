@@ -1,0 +1,20 @@
+# Virtual Memory Manager (C)
+
+This project simulates a virtual memory system that translates logical addresses to physical addresses using:
+
+- TLB (Translation Lookaside Buffer)
+- Page Table
+- Physical Memory
+- Backing Store
+
+## Files Required
+
+- Memory-Management.c
+- addresses.txt
+- BACKING_STORE.bin
+
+## Compile
+
+```bash
+gcc Memory-Management.c -o vm_manager
+./vm_manager addresses.txt
